@@ -1,22 +1,18 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        int cnt = 0 , canditate = 0 ;
 
-        for(int  i : nums){
-            if(cnt == 0 ){
-                cnt = 1;
-                canditate = i;
-            }else if(canditate == i) cnt++;
-            else cnt--;
+        int res = 0;
+        int majority = 0;
+        Map<Integer,Integer> hm = new HashMap<>();
+        for(int n : nums){
+            hm.put(n,hm.getOrDefault(n,0)+1);
+
+            if(hm.get(n) > majority){
+                res = n;
+                majority = hm.get(n);
+            }
         }
 
-        cnt= 0;
-        for(int i : nums){
-            if(canditate == i) cnt++;
-        }
-
-        if(cnt > nums.length / 2) return canditate;
-
-        return -1;
+        return res;
     }
 }
